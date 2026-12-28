@@ -1,0 +1,2 @@
+<resources><style name="Theme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">true</item><item name="android:windowLightNavigationBar">true</item><item name="android:colorAccent">#0876f4</item><item name="android:windowBackground">#f5f8fd</item></style>
+<string name="access">允许控制并开始共享后，对方可点按、滑动、返回和输入。键盘操作需要访问窗口内容，仅在本机处理当前普通输入框的文字和光标，跳过密码框。可在通知栏随时断开。</string></resources>

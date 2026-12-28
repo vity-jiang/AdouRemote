@@ -1,0 +1,22 @@
+[Unit]
+Description=Adou private P2P matching service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=adou-hub
+Group=adou-hub
+WorkingDirectory=/opt/adou-hub
+ExecStart=/bin/bash /opt/adou-hub/start.sh
+StandardInput=null
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

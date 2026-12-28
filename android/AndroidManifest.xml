@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.adou.remote" android:versionCode="7" android:versionName="0.3.1">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/>
+ <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="阿斗远程" android:icon="@drawable/adou" android:theme="@style/Theme">
+ <activity android:name="cn.adou.remote.Main" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode|screenLayout" android:launchMode="singleTask" android:exported="true" android:windowSoftInputMode="adjustResize">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ </activity>
+ <service android:name="cn.adou.remote.Share" android:foregroundServiceType="mediaProjection" android:exported="false" android:stopWithTask="true"/>
+ <service android:name="cn.adou.remote.Touch" android:label="阿斗远程 · 本次协助操作" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+ <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+ <meta-data android:name="android.accessibilityservice" android:resource="@xml/access"/>
+ </service>
+ </application>
+</manifest>

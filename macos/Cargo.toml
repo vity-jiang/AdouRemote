@@ -1,0 +1,27 @@
+[package]
+name = "adou-mac"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "adou"
+path = "lib.rs"
+crate-type = ["staticlib"]
+
+[dependencies]
+libc = "0.2"
+bytes = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = "0.13"
+sha2 = "0.10"
+hmac = "0.12"
+aes-gcm = "0.10"
+rand = "0.8"
+opus = "0.4"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+tokio = { version = "1", features = ["rt", "net", "sync", "time", "macros"] }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

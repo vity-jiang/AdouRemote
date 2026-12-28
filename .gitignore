@@ -1,0 +1,23 @@
+# Commit only the empty relay.txt placeholder. Keep configured builds private.
+members.txt
+pfx-password
+.workbuddy/
+target/
+bin/
+obj/
+out/
+__pycache__/
+*.pfx
+*.p12
+*.pem
+*.key
+*.key.enc
+*.jks
+*.der
+*.dat
+*.exe
+*.zip
+*.apk
+*.csv
+*.log
+.env*
